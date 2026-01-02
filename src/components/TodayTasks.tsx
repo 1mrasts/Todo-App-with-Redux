@@ -6,7 +6,6 @@ export function TodayTasks() {
 	const dispatch = useAppDispatch()
 	const selector = useAppSelector(tasksSlice.selectors.selectTasks)
 
-	// TODO: Сделать выполнение таска по клику
 	function doneTask(id: TaskId) {
 		allTask.find(item => {
 			if (item.id === id) {
