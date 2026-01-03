@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import App from '../App'
+import { AllTasks } from '../components/AllTasks'
 import { TodayTasks } from '../components/TodayTasks'
 
 export const router = createBrowserRouter([
@@ -8,12 +9,12 @@ export const router = createBrowserRouter([
 		element: <App />,
 		children: [
 			{
-				path: 'today',
-				element: <TodayTasks />,
+				path: 'all',
+				element: <AllTasks />,
 			},
 			{
-				path: 'tomorrow',
-				element: <p>tomorrow</p>,
+				path: 'today',
+				element: <TodayTasks />,
 			},
 		],
 	},
