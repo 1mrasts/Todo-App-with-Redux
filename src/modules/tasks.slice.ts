@@ -7,6 +7,7 @@ export type Task = {
 	id: TaskId
 	name: string
 	desc: string
+	date: string
 	isDone: boolean
 	isEdit: boolean
 }
@@ -34,7 +35,7 @@ export const tasksSlice = createSlice({
 		},
 		createTask: (
 			state,
-			action: PayloadAction<{ name: string; desc: string }>
+			action: PayloadAction<{ name: string; desc: string; date: string }>
 		) => {
 			const id = state.tasks.length
 
@@ -46,12 +47,12 @@ export const tasksSlice = createSlice({
 						id: id,
 						name: action.payload.name,
 						desc: action.payload.desc,
+						date: action.payload.date,
 						isDone: false,
 						isEdit: false,
 					},
 				],
 			}
 		},
-		// TODO: Реализовать выставление даты каждому таску, и после правильное отображение в TAB'ах
 	},
 })
