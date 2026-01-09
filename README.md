@@ -1,75 +1,28 @@
-# THIS MY PROJECT WITH REACT + TYPESCRIPT + REDUX
+# Pet Project
 
-# React + TypeScript + Vite
+[README in Russian](https://github.com/1mrasts/Todo-App-with-Redux/blob/main/README.md)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Todo List
 
-Currently, two official plugins are available:
+This repository is intended to track the development process and changes of a Todo List web application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The project was originally created for personal use, as most existing alternatives felt inconvenient and poorly thought out.  
+In addition, this project is one of the complete pet projects that will be used in my portfolio and resume.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### React and Vite
 
-## Expanding the ESLint configuration
+React and Vite are used as the core technologies for building a multi-page and feature-rich web application with a clean architecture and high performance.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Redux Toolkit
 
-```js
-export default defineConfig([
-	globalIgnores(['dist']),
-	{
-		files: ['**/*.{ts,tsx}'],
-		extends: [
-			// Other configs...
+Redux Toolkit is used as a centralized state management solution, providing fast and convenient access to tasks from any component in the application.
 
-			// Remove tseslint.configs.recommended and replace with this
-			tseslint.configs.recommendedTypeChecked,
-			// Alternatively, use this for stricter rules
-			tseslint.configs.strictTypeChecked,
-			// Optionally, add this for stylistic rules
-			tseslint.configs.stylisticTypeChecked,
+### dayjs
 
-			// Other configs...
-		],
-		languageOptions: {
-			parserOptions: {
-				project: ['./tsconfig.node.json', './tsconfig.app.json'],
-				tsconfigRootDir: import.meta.dirname,
-			},
-			// other options...
-		},
-	},
-])
-```
+The dayjs library is used for working with dates. It significantly simplifies date handling compared to the native JavaScript `Date` object and improves code readability and maintainability.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-	globalIgnores(['dist']),
-	{
-		files: ['**/*.{ts,tsx}'],
-		extends: [
-			// Other configs...
-			// Enable lint rules for React
-			reactX.configs['recommended-typescript'],
-			// Enable lint rules for React DOM
-			reactDom.configs.recommended,
-		],
-		languageOptions: {
-			parserOptions: {
-				project: ['./tsconfig.node.json', './tsconfig.app.json'],
-				tsconfigRootDir: import.meta.dirname,
-			},
-			// other options...
-		},
-	},
-])
-```
+...
