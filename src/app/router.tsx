@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
 		element: <App />,
 		children: [
 			{
-				path: 'all',
+				index: true,
 				element: <AllTasks />,
 			},
 			{

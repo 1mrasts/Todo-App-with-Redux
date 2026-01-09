@@ -4,7 +4,7 @@ import '../index.css'
 export function TaskBar() {
 	return (
 		<header>
-			<Link to='all'>Все</Link>
+			<Link to='/'>Все</Link>
 			<Link to='today'>Сегодня</Link>
 		</header>
 	)
