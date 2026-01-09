@@ -12,7 +12,6 @@ function App() {
 	const [desc, setDesc] = useState<string>('')
 	const selector = useAppSelector(tasksSlice.selectors.selectTasksByStore)
 	const dispatch = useAppDispatch()
-	// TODO: Сделать нормальное описание и вывод при наведении на строку
 
 	function toggleAddHandle() {
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {

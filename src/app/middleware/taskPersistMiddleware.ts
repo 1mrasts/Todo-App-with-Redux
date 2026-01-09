@@ -8,7 +8,8 @@ export const taskPersistMiddleware: Middleware = store => next => action => {
 	if (
 		isAnyOf(
 			tasksSlice.actions.completeTask,
-			tasksSlice.actions.createTask
+			tasksSlice.actions.createTask,
+			tasksSlice.actions.deleteTask
 		)(action)
 	) {
 		const tasks = store.getState().tasks.tasks

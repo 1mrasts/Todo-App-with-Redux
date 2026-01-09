@@ -14,12 +14,15 @@ export function Tasks({ sortType }: { sortType: string }) {
 	function doneTask(id: TaskId) {
 		dispatch(tasksSlice.actions.completeTask({ id }))
 	}
+	function deleteTask(index: number) {
+		dispatch(tasksSlice.actions.deleteTask({ index }))
+	}
 
 	const allTaskElements = (sortType: string) => {
 		const filteredTasks =
 			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
 
-		return filteredTasks.map(item => (
+		return filteredTasks.map((item, index) => (
 			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
 				{item.isDone ? (
 					<s>
@@ -30,6 +33,7 @@ export function Tasks({ sortType }: { sortType: string }) {
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
 					</>
 				)}
+				<button onClick={() => deleteTask(index)}>D</button>
 			</li>
 		))
 	}

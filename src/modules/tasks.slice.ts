@@ -30,14 +30,14 @@ export const tasksSlice = createSlice({
 	reducers: {
 		completeTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
-			const currentTask = state.tasks[id]
-			currentTask.isDone = !currentTask.isDone
+			const currentTask = state.tasks.filter(item => item.id == id)
+			currentTask[0].isDone = !currentTask[0].isDone
 		},
 		createTask: (
 			state,
 			action: PayloadAction<{ name: string; desc: string; date: string }>
 		) => {
-			const id = state.tasks.length
+			const id = state.tasks.length // При создании выставляется как id массива
 
 			return {
 				...state,
@@ -53,6 +53,9 @@ export const tasksSlice = createSlice({
 					},
 				],
 			}
+		},
+		deleteTask: (state, action: PayloadAction<{ index: number }>) => {
+			state.tasks.splice(action.payload.index, 1)
 		},
 	},
 })
