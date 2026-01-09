@@ -9,7 +9,7 @@ function App() {
 	const [isAdd, setIsAdd] = useState<boolean>(false)
 	const [date, setDate] = useState<string>('')
 	const [name, setName] = useState<string>('')
-	const selector = useAppSelector(tasksSlice.selectors.selectTasks)
+	const selector = useAppSelector(tasksSlice.selectors.selectTasksByStore)
 	const dispatch = useAppDispatch()
 	const desc: string = 'Это описание окда?'
 

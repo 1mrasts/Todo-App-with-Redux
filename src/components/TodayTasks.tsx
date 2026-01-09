@@ -4,7 +4,9 @@ import { tasksSlice, type Task, type TaskId } from '../modules/tasks.slice'
 export function TodayTasks() {
 	const date = new Date()
 	const today = fullDayToday()
-	const allTask: Task[] = useAppSelector(tasksSlice.selectors.selectTasks)
+	const allTask: Task[] = useAppSelector(
+		tasksSlice.selectors.selectTasksByStore
+	)
 	const dispatch = useAppDispatch()
 
 	function fullDayToday() {

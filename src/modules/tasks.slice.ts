@@ -21,11 +21,11 @@ const initialTasksState: TasksState = {
 }
 
 export const tasksSlice = createSlice({
-	name: 'allTask',
+	name: 'tasks',
 	initialState: initialTasksState,
 	selectors: {
 		selectTaskById: (state, id) => state.tasks[id],
-		selectTasks: state => state.tasks,
+		selectTasksByStore: state => state.tasks,
 	},
 	reducers: {
 		completeTask: (state, action: PayloadAction<{ id: TaskId }>) => {
