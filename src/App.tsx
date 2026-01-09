@@ -9,9 +9,10 @@ function App() {
 	const [isAdd, setIsAdd] = useState<boolean>(false)
 	const [date, setDate] = useState<string>('')
 	const [name, setName] = useState<string>('')
+	const [desc, setDesc] = useState<string>('')
 	const selector = useAppSelector(tasksSlice.selectors.selectTasksByStore)
 	const dispatch = useAppDispatch()
-	const desc: string = 'Это описание окда?'
+	// TODO: Сделать нормальное описание и вывод при наведении на строку
 
 	function toggleAddHandle() {
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {
@@ -32,10 +33,19 @@ function App() {
 				X
 			</button>
 			{isAdd ? (
-				<>
-					<input onChange={e => setName(e.target.value)} />
+				<div className='input__block'>
+					<div className='inputs'>
+						<input
+							onChange={e => setName(e.target.value)}
+							placeholder='Имя задачи'
+						/>
+						<input
+							onChange={e => setDesc(e.target.value)}
+							placeholder='Описание задачи'
+						/>
+					</div>
 					<input type='date' onChange={e => setDate(e.target.value)} />
-				</>
+				</div>
 			) : null}
 		</>
 	)

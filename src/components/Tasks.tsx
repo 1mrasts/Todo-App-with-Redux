@@ -20,7 +20,7 @@ export function Tasks({ sortType }: { sortType: string }) {
 			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
 
 		return filteredTasks.map(item => (
-			<li onClick={() => doneTask(item.id)} key={item.id}>
+			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
 				{item.isDone ? (
 					<s>
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
