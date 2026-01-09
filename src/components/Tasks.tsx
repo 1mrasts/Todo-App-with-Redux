@@ -1,0 +1,43 @@
+import dayjs from 'dayjs'
+import { useAppDispatch, useAppSelector } from '../app/store'
+import { tasksSlice, type Task, type TaskId } from '../modules/tasks.slice'
+import { fullDayToday } from '../utils/date'
+
+export function Tasks({ sortType }: { sortType: string }) {
+	const allTask: Task[] = useAppSelector(
+		tasksSlice.selectors.selectTasksByStore
+	)
+	const date = new Date()
+	const today = fullDayToday(date)
+	const dispatch = useAppDispatch()
+
+	function doneTask(id: TaskId) {
+		dispatch(tasksSlice.actions.completeTask({ id }))
+	}
+
+	const allTaskElements = (sortType: string) => {
+		const filteredTasks =
+			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
+
+		return filteredTasks.map(item => (
+			<li onClick={() => doneTask(item.id)} key={item.id}>
+				{item.isDone ? (
+					<s>
+						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
+					</s>
+				) : (
+					<>
+						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
+					</>
+				)}
+			</li>
+		))
+	}
+
+	return (
+		<>
+			<p>{sortType == 'today' ? 'Сегодня' : 'Всего'}</p>
+			<ul>{allTaskElements(sortType)}</ul>
+		</>
+	)
+}
