@@ -1,6 +1,6 @@
 # Pet Project
 
-[README in Russian](https://github.com/1mrasts/Todo-App-with-Redux/blob/main/README.md)
+[README in Russian](https://github.com/1mrasts/Todo-App-with-Redux/blob/main/README_RU.md)
 
 ## Todo List
 
