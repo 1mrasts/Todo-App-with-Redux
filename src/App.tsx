@@ -4,18 +4,21 @@ import './App.css'
 import { useAppDispatch, useAppSelector } from './app/store'
 import { TaskBar } from './components/TaskBar'
 import { tasksSlice } from './modules/tasks.slice'
+import { notifyAboutTask } from './utils/time'
 
 function App() {
 	const [isAdd, setIsAdd] = useState<boolean>(false)
 	const [date, setDate] = useState<string>('')
 	const [name, setName] = useState<string>('')
 	const [desc, setDesc] = useState<string>('')
+	const [time, setTime] = useState<string>('')
 	const selector = useAppSelector(tasksSlice.selectors.selectTasksByStore)
 	const dispatch = useAppDispatch()
 
 	function toggleAddHandle() {
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {
-			dispatch(tasksSlice.actions.createTask({ name, desc, date }))
+			dispatch(tasksSlice.actions.createTask({ name, desc, date, time }))
+			notifyAboutTask(date, time)
 			console.log(selector)
 		}
 		setIsAdd(!isAdd)
@@ -44,6 +47,7 @@ function App() {
 						/>
 					</div>
 					<input type='date' onChange={e => setDate(e.target.value)} />
+					<input type='time' onChange={e => setTime(e.target.value)} />
 				</div>
 			) : null}
 		</>
