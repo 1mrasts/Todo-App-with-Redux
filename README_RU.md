@@ -1,6 +1,6 @@
 # Пет-проект
 
-[README на английском языке](https://github.com/1mrasts/Todo-App-with-Redux/blob/main/README_RU.md)
+[README на английском языке](https://github.com/1mrasts/Todo-App-with-Redux/blob/main/README.md)
 
 ## Список задач (Todo)
 
