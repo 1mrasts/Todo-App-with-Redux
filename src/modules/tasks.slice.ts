@@ -8,6 +8,7 @@ export type Task = {
 	name: string
 	desc: string
 	date: string
+	time: string
 	isDone: boolean
 	isEdit: boolean
 }
@@ -35,7 +36,12 @@ export const tasksSlice = createSlice({
 		},
 		createTask: (
 			state,
-			action: PayloadAction<{ name: string; desc: string; date: string }>
+			action: PayloadAction<{
+				name: string
+				desc: string
+				date: string
+				time: string
+			}>
 		) => {
 			const id = state.tasks.length // При создании выставляется как id массива
 
@@ -48,6 +54,7 @@ export const tasksSlice = createSlice({
 						name: action.payload.name,
 						desc: action.payload.desc,
 						date: action.payload.date,
+						time: action.payload.time,
 						isDone: false,
 						isEdit: false,
 					},

@@ -26,11 +26,11 @@ export function Tasks({ sortType }: { sortType: string }) {
 			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
 				{item.isDone ? (
 					<s>
-						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
+						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
 					</s>
 				) : (
 					<>
-						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')}
+						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
 					</>
 				)}
 				<button onClick={() => deleteTask(index)}>D</button>
