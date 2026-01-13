@@ -1,5 +1,13 @@
+import type { AppDispatch } from '../app/store'
+import { tasksSlice, type TaskId } from '../modules/tasks.slice'
+
 // Функция которая высчитывает время до уведомления
-export function notifyAboutTask(date: string, time: string) {
+export function notifyAboutTask(
+	dispatch: AppDispatch,
+	date: string,
+	time: string,
+	id: TaskId
+) {
 	const currentDate = `${date}T${time}:00`
 	const target: Date = new Date(currentDate)
 	console.log(target)
@@ -8,13 +16,14 @@ export function notifyAboutTask(date: string, time: string) {
 
 	console.log(delay)
 	if (delay <= 0) {
-		notify()
+		notify(dispatch, id)
 	} else {
-		setTimeout(notify, delay)
+		setTimeout(() => notify(dispatch, id), delay)
 	}
 }
 // Функция которая воспроизводит звук уведомления
-function notify() {
+function notify(dispatch: AppDispatch, id: TaskId) {
 	const audio = new Audio('/src/assets/sounds/sound.mp3')
 	audio.play()
+	dispatch(tasksSlice.actions.notifyTask({ id }))
 }

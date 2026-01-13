@@ -11,6 +11,7 @@ export type Task = {
 	time: string
 	isDone: boolean
 	isEdit: boolean
+	isNotify: boolean
 }
 
 export type TasksState = {
@@ -32,18 +33,20 @@ export const tasksSlice = createSlice({
 		completeTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
 			const currentTask = state.tasks.filter(item => item.id == id)
-			currentTask[0].isDone = !currentTask[0].isDone
+			if (currentTask != undefined)
+				currentTask[0].isDone = !currentTask[0].isDone // FIXME: Убрать [0], преобразовав массив в отдельный элемент
 		},
 		createTask: (
 			state,
 			action: PayloadAction<{
+				id: TaskId
 				name: string
 				desc: string
 				date: string
 				time: string
 			}>
 		) => {
-			const id = state.tasks.length // При создании выставляется как id массива
+			const id = action.payload.id
 
 			return {
 				...state,
@@ -57,12 +60,18 @@ export const tasksSlice = createSlice({
 						time: action.payload.time,
 						isDone: false,
 						isEdit: false,
+						isNotify: false,
 					},
 				],
 			}
 		},
 		deleteTask: (state, action: PayloadAction<{ index: number }>) => {
 			state.tasks.splice(action.payload.index, 1)
+		},
+		notifyTask: (state, action: PayloadAction<{ id: TaskId }>) => {
+			const id = action.payload.id
+			const currentTask = state.tasks.filter(item => item.id == id)
+			currentTask[0].isNotify = true // FIXME: Убрать [0], преобразовав массив в отдельный элемент
 		},
 	},
 })

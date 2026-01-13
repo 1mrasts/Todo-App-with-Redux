@@ -12,13 +12,20 @@ function App() {
 	const [name, setName] = useState<string>('')
 	const [desc, setDesc] = useState<string>('')
 	const [time, setTime] = useState<string>('')
+
 	const selector = useAppSelector(tasksSlice.selectors.selectTasksByStore)
 	const dispatch = useAppDispatch()
 
-	function toggleAddHandle() {
+	function toggleAddHandle(
+		name: string,
+		desc: string,
+		date: string,
+		time: string
+	) {
+		const id = selector.length != 0 ? selector.length - 1 : 0
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {
-			dispatch(tasksSlice.actions.createTask({ name, desc, date, time }))
-			notifyAboutTask(date, time)
+			dispatch(tasksSlice.actions.createTask({ id, name, desc, date, time }))
+			notifyAboutTask(dispatch, date, time, id)
 			console.log(selector)
 		}
 		setIsAdd(!isAdd)
@@ -29,7 +36,7 @@ function App() {
 			<Outlet />
 			<button
 				onClick={() => {
-					toggleAddHandle()
+					toggleAddHandle(name, desc, date, time)
 				}}
 			>
 				X

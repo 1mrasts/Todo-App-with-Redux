@@ -2,11 +2,13 @@ import dayjs from 'dayjs'
 import { useAppDispatch, useAppSelector } from '../app/store'
 import { tasksSlice, type Task, type TaskId } from '../modules/tasks.slice'
 import { fullDayToday } from '../utils/date'
+import { TaskNotify } from './TaskNotify/TaskNotify'
 
 export function Tasks({ sortType }: { sortType: string }) {
 	const allTask: Task[] = useAppSelector(
 		tasksSlice.selectors.selectTasksByStore
 	)
+	const allTaskNotify = allTask.filter(item => item.isNotify == true)
 	const date = new Date()
 	const today = fullDayToday(date)
 	const dispatch = useAppDispatch()
@@ -23,7 +25,11 @@ export function Tasks({ sortType }: { sortType: string }) {
 			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
 
 		return filteredTasks.map((item, index) => (
-			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
+			<li
+				onClick={() => item.id && doneTask(item.id)}
+				key={item.id}
+				title={item.desc}
+			>
 				{item.isDone ? (
 					<s>
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
@@ -42,6 +48,7 @@ export function Tasks({ sortType }: { sortType: string }) {
 		<>
 			<p>{sortType == 'today' ? 'Сегодня' : 'Всего'}</p>
 			<ul>{allTaskElements(sortType)}</ul>
+			{allTaskNotify[0] && <TaskNotify id={allTask[0].id} />}
 		</>
 	)
 }
