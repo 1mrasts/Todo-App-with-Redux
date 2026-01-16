@@ -1,4 +1,5 @@
 .notify {
+	display: flex;
 	border-radius: 10px;
 	border: 2px Black solid;
 	padding: 10px;

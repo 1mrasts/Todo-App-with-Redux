@@ -71,7 +71,7 @@ export const tasksSlice = createSlice({
 		notifyTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
 			const currentTask = state.tasks.filter(item => item.id == id)
-			currentTask[0].isNotify = true // FIXME: Убрать [0], преобразовав массив в отдельный элемент
+			currentTask[0].isNotify = !currentTask[0].isNotify // FIXME: Убрать [0], преобразовав массив в отдельный элемент
 		},
 	},
 })

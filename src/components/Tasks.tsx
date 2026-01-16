@@ -10,7 +10,6 @@ export function Tasks({ sortType }: { sortType: string }) {
 	)
 	const allTaskNotify = allTask.filter(item => item.isNotify == true)
 	const date = new Date()
-	const today = fullDayToday(date)
 	const dispatch = useAppDispatch()
 
 	function doneTask(id: TaskId) {
@@ -21,15 +20,12 @@ export function Tasks({ sortType }: { sortType: string }) {
 	}
 
 	const allTaskElements = (sortType: string) => {
+		const today = fullDayToday(date)
 		const filteredTasks =
 			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
 
 		return filteredTasks.map((item, index) => (
-			<li
-				onClick={() => item.id && doneTask(item.id)}
-				key={item.id}
-				title={item.desc}
-			>
+			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
 				{item.isDone ? (
 					<s>
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
