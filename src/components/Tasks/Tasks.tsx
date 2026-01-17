@@ -1,8 +1,9 @@
 import dayjs from 'dayjs'
-import { useAppDispatch, useAppSelector } from '../app/store'
-import { tasksSlice, type Task, type TaskId } from '../modules/tasks.slice'
-import { fullDayToday } from '../utils/date'
-import { TaskNotify } from './TaskNotify/TaskNotify'
+import { useAppDispatch, useAppSelector } from '../../app/store'
+import { tasksSlice, type Task, type TaskId } from '../../modules/tasks.slice'
+import { fullDayToday } from '../../utils/date'
+import { TaskNotify } from '../TaskNotify/TaskNotify'
+import styles from './Tasks.module.css'
 
 export function Tasks({ sortType }: { sortType: string }) {
 	const allTask: Task[] = useAppSelector(
@@ -25,7 +26,12 @@ export function Tasks({ sortType }: { sortType: string }) {
 			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
 
 		return filteredTasks.map((item, index) => (
-			<li onClick={() => doneTask(item.id)} key={item.id} title={item.desc}>
+			<li
+				className={styles['task']}
+				onClick={() => doneTask(item.id)}
+				key={item.id}
+				title={item.desc}
+			>
 				{item.isDone ? (
 					<s>
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
@@ -35,7 +41,9 @@ export function Tasks({ sortType }: { sortType: string }) {
 						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
 					</>
 				)}
-				<button onClick={() => deleteTask(index)}>D</button>
+				<button title='Удалить задачу' onClick={() => deleteTask(index)}>
+					D
+				</button>
 			</li>
 		))
 	}

@@ -39,7 +39,7 @@ function App() {
 					toggleAddHandle(name, desc, date, time)
 				}}
 			>
-				X
+				Создать задачу
 			</button>
 			{isAdd ? (
 				<div className='input__block'>
