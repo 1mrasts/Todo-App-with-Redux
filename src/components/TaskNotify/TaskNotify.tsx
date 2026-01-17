@@ -18,9 +18,10 @@ export function TaskNotify({ id }: TaskNotifyProps) {
 	// TODO: Сделать функцию которая по нажатию на весь блок будет его скрывать
 	return (
 		<div className={styles['notify']} onClick={hideNotifyTask}>
-			<h5>
+			<h4>
 				{task.name} - {task.time}
-			</h5>
+			</h4>
+			<h6>(кликни чтобы скрыть)</h6>
 		</div>
 	)
 }
