@@ -14,9 +14,13 @@ export function Tasks({ sortType }: { sortType: string }) {
 	const dispatch = useAppDispatch()
 
 	function doneTask(id: TaskId) {
+		const audio_done = new Audio('/src/assets/sounds/done.mp3')
+		audio_done.play()
 		dispatch(tasksSlice.actions.completeTask({ id }))
 	}
 	function deleteTask(index: number) {
+		const audio_delete = new Audio('/src/assets/sounds/delete.mp3')
+		audio_delete.play()
 		dispatch(tasksSlice.actions.deleteTask({ index }))
 	}
 
