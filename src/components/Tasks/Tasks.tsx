@@ -7,7 +7,7 @@ import styles from './Tasks.module.css'
 
 export function Tasks({ sortType }: { sortType: string }) {
 	const allTask: Task[] = useAppSelector(
-		tasksSlice.selectors.selectTasksByStore
+		tasksSlice.selectors.selectTasksByStore,
 	)
 	const allTaskNotify = allTask.filter(item => item.isNotify == true)
 	const date = new Date()
@@ -22,8 +22,13 @@ export function Tasks({ sortType }: { sortType: string }) {
 
 	const allTaskElements = (sortType: string) => {
 		const today = fullDayToday(date)
-		const filteredTasks =
-			sortType == 'today' ? allTask.filter(item => item.date == today) : allTask
+		let filteredTasks: Task[] = allTask.filter(item => item.isDone != true)
+
+		if (sortType == 'today') {
+			filteredTasks = allTask.filter(item => item.date == today)
+		} else if (sortType == 'archive') {
+			filteredTasks = allTask.filter(item => item.isDone == true)
+		}
 
 		return filteredTasks.map((item, index) => (
 			<li
@@ -50,9 +55,19 @@ export function Tasks({ sortType }: { sortType: string }) {
 
 	return (
 		<>
-			<p>{sortType == 'today' ? 'Сегодня' : 'Всего'}</p>
+			<p>
+				{sortType == 'today'
+					? 'Сегодня'
+					: sortType == 'archive'
+						? 'Выполненные'
+						: 'Всего'}
+			</p>
 			<ul>{allTaskElements(sortType)}</ul>
-			{allTaskNotify[0] && <TaskNotify id={allTask[0].id} />}
+			<div className={styles['notify__block']}>
+				{allTaskNotify.map(item => (
+					<TaskNotify key={item.id} id={item.id} />
+				))}
+			</div>
 		</>
 	)
 }

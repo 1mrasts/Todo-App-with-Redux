@@ -1,7 +1,5 @@
 .notify {
 	cursor: pointer;
-	position: absolute;
-	right: 10px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -9,6 +7,9 @@
 	border-radius: 10px;
 	border: 2px Black solid;
 	padding: 10px;
+}
+.notify h4 p {
+	margin: 0;
 }
 .notify h6 {
 	color: gray;

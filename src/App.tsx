@@ -20,11 +20,13 @@ function App() {
 		name: string,
 		desc: string,
 		date: string,
-		time: string
+		time: string,
 	) {
-		const id = selector.length != 0 ? selector.length - 1 : 0
+		const id = selector.length != 0 ? selector.length : 0
+
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {
 			dispatch(tasksSlice.actions.createTask({ id, name, desc, date, time }))
+
 			notifyAboutTask(dispatch, date, time, id)
 			console.log(selector)
 		}

@@ -9,13 +9,12 @@ type TaskNotifyProps = {
 export function TaskNotify({ id }: TaskNotifyProps) {
 	const dispatch = useAppDispatch()
 	const task = useAppSelector(state =>
-		tasksSlice.selectors.selectTaskById(state, id)
+		tasksSlice.selectors.selectTaskById(state, id),
 	)
 	function hideNotifyTask() {
 		dispatch(tasksSlice.actions.notifyTask({ id }))
 	}
 
-	// TODO: Сделать функцию которая по нажатию на весь блок будет его скрывать
 	return (
 		<div className={styles['notify']} onClick={hideNotifyTask}>
 			<h4>

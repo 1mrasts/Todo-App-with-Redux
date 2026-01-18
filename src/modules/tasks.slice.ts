@@ -44,7 +44,7 @@ export const tasksSlice = createSlice({
 				desc: string
 				date: string
 				time: string
-			}>
+			}>,
 		) => {
 			const id = action.payload.id
 
@@ -71,7 +71,9 @@ export const tasksSlice = createSlice({
 		notifyTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
 			const currentTask = state.tasks.filter(item => item.id == id)
-			currentTask[0].isNotify = !currentTask[0].isNotify // FIXME: Убрать [0], преобразовав массив в отдельный элемент
+			const lastTask = currentTask.length - 1
+
+			currentTask[lastTask].isNotify = !currentTask[lastTask].isNotify // FIXME: Убрать [0], преобразовав массив в отдельный элемент
 		},
 	},
 })
