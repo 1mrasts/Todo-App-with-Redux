@@ -6,6 +6,7 @@ export function TaskBar() {
 		<header>
 			<Link to='/'>Все</Link>
 			<Link to='today'>Сегодня</Link>
+			<Link to='archive'>Выполненные</Link>
 		</header>
 	)
 }
