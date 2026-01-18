@@ -15,6 +15,10 @@ export const router = createBrowserRouter([
 				path: 'today',
 				element: <Tasks sortType='today' />,
 			},
+			{
+				path: 'archive',
+				element: <Tasks sortType='archive' />,
+			},
 		],
 	},
 ])
