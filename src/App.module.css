@@ -1,0 +1,48 @@
+.tasks__block {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.control__block {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.input__deco {
+	background-color: #1a1a1a;
+	border: 1px #262626 solid;
+	border-radius: 15px;
+	padding: 13px 15px;
+	outline: none;
+
+	font-size: 24px;
+	font-weight: 500;
+	color: white;
+}
+
+.input__center {
+	text-align: center;
+}
+
+.control__block button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	width: fit-content;
+	gap: 10px;
+
+	white-space: nowrap;
+}
+
+.inputs__block {
+	display: flex;
+	gap: 15px;
+}
+
+.inputs {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}

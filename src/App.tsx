@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router'
-import './App.css'
 import { useAppDispatch, useAppSelector } from './app/store'
+import note from './assets/Note.svg'
 import { TaskBar } from './components/TaskBar'
+import './index.css'
 import { tasksSlice } from './modules/tasks.slice'
-import { notifyAboutTask } from './utils/time'
+import { notifyAboutTask } from './utils/notify'
+import styles from '/src/App.module.css'
 
 function App() {
 	const [isAdd, setIsAdd] = useState<boolean>(false)
@@ -27,38 +29,67 @@ function App() {
 		if (isAdd === true && name.length !== 0 && date.length !== 0) {
 			dispatch(tasksSlice.actions.createTask({ id, name, desc, date, time }))
 
-			notifyAboutTask(dispatch, date, time, id)
-			console.log(selector)
+			notifyAboutTask(dispatch, date, time, id, name, desc)
+			resetAll()
 		}
 		setIsAdd(!isAdd)
+	}
+
+	function resetAll() {
+		setDate('')
+		setName('')
+		setDesc('')
+		setTime('')
 	}
 	return (
 		<>
 			<TaskBar />
-			<Outlet />
-			<button
-				onClick={() => {
-					toggleAddHandle(name, desc, date, time)
-				}}
-			>
-				Создать задачу
-			</button>
-			{isAdd ? (
-				<div className='input__block'>
-					<div className='inputs'>
-						<input
-							onChange={e => setName(e.target.value)}
-							placeholder='Имя задачи'
-						/>
-						<input
-							onChange={e => setDesc(e.target.value)}
-							placeholder='Описание задачи'
-						/>
-					</div>
-					<input type='date' onChange={e => setDate(e.target.value)} />
-					<input type='time' onChange={e => setTime(e.target.value)} />
+			<div className={styles['tasks__block']}>
+				<Outlet />
+				<div className={styles['control__block']}>
+					<button
+						onClick={() => {
+							toggleAddHandle(name, desc, date, time)
+						}}
+						className={styles['input__deco']}
+					>
+						<img src={note} />
+						{isAdd ? (
+							<span>Закончить напоминание</span>
+						) : (
+							<span>Новое напоминание</span>
+						)}
+					</button>
+					{isAdd ? (
+						<div className={styles['inputs__block']}>
+							<div className={styles['inputs']}>
+								<input
+									onChange={e => setName(e.target.value)}
+									placeholder='Имя задачи'
+									className={styles['input__deco']}
+								/>
+								<input
+									onChange={e => setDesc(e.target.value)}
+									placeholder='Описание задачи'
+									className={styles['input__deco']}
+								/>
+							</div>
+							<div className={styles['inputs']}>
+								<input
+									type='date'
+									onChange={e => setDate(e.target.value)}
+									className={`${styles['input__deco']} ${styles['input__center']}`}
+								/>
+								<input
+									type='time'
+									onChange={e => setTime(e.target.value)}
+									className={`${styles['input__deco']} ${styles['input__center']}`}
+								/>
+							</div>
+						</div>
+					) : null}
 				</div>
-			) : null}
+			</div>
 		</>
 	)
 }
