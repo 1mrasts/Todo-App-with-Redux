@@ -4,6 +4,9 @@ import { tasksSlice, type Task, type TaskId } from '../../modules/tasks.slice'
 import { fullDayToday } from '../../utils/date'
 import { TaskNotify } from '../TaskNotify/TaskNotify'
 import styles from './Tasks.module.css'
+import calendar from '/src/assets/Calendar.svg'
+import calendarCheck from '/src/assets/Calendar_Check.svg'
+import calendarDays from '/src/assets/Calendar_Days.svg'
 
 export function Tasks({ sortType }: { sortType: string }) {
 	const allTask: Task[] = useAppSelector(
@@ -43,14 +46,18 @@ export function Tasks({ sortType }: { sortType: string }) {
 			>
 				{item.isDone ? (
 					<s>
-						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
+						{item.name} | {dayjs(item.date).format('DD.MM.YYYY')} - {item.time}
 					</s>
 				) : (
 					<>
-						{item.name} - {dayjs(item.date).format('DD.MM.YYYY')} {item.time}
+						{item.name} | {dayjs(item.date).format('DD.MM.YYYY')} - {item.time}
 					</>
 				)}
-				<button title='Удалить задачу' onClick={() => deleteTask(index)}>
+				<button
+					className={styles['input__deco']}
+					title='Удалить задачу'
+					onClick={() => deleteTask(index)}
+				>
 					D
 				</button>
 			</li>
@@ -58,20 +65,34 @@ export function Tasks({ sortType }: { sortType: string }) {
 	}
 
 	return (
-		<>
-			<p>
-				{sortType == 'today'
-					? 'Сегодня'
-					: sortType == 'archive'
-						? 'Выполненные'
-						: 'Всего'}
-			</p>
-			<ul>{allTaskElements(sortType)}</ul>
+		<div className={styles['task']}>
+			<div className={styles['tasks__list']}>
+				<div className={styles['task__title']}>
+					{sortType == 'today' ? (
+						<>
+							<img src={calendar} />
+							<span>Сегодня</span>
+						</>
+					) : sortType == 'archive' ? (
+						<>
+							<img src={calendarCheck} />
+							<span>Выполненные</span>
+						</>
+					) : (
+						<>
+							<img src={calendarDays} />
+							<span>Всего</span>
+						</>
+					)}
+				</div>
+
+				<ul>{allTaskElements(sortType)}</ul>
+			</div>
 			<div className={styles['notify__block']}>
 				{allTaskNotify.map(item => (
-					<TaskNotify key={item.id} id={item.id} />
+					<TaskNotify key={item.id} id={item.id} /> // FIXME: Напоминания съезжают вверх
 				))}
 			</div>
-		</>
+		</div>
 	)
 }
