@@ -90,7 +90,7 @@ export function Tasks({ sortType }: { sortType: string }) {
 			</div>
 			<div className={styles['notify__block']}>
 				{allTaskNotify.map(item => (
-					<TaskNotify key={item.id} id={item.id} /> // FIXME: Напоминания съезжают вверх
+					<TaskNotify key={item.id} id={item.id} />
 				))}
 			</div>
 		</div>

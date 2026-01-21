@@ -32,9 +32,8 @@ export const tasksSlice = createSlice({
 	reducers: {
 		completeTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
-			const currentTask = state.tasks.filter(item => item.id == id)
-			if (currentTask != undefined)
-				currentTask[0].isDone = !currentTask[0].isDone // FIXME: Убрать [0], преобразовав массив в отдельный элемент
+			const currentTask = state.tasks.filter(item => item.id == id)[0]
+			if (currentTask != undefined) currentTask.isDone = !currentTask.isDone
 		},
 		createTask: (
 			state,
@@ -70,10 +69,9 @@ export const tasksSlice = createSlice({
 		},
 		notifyTask: (state, action: PayloadAction<{ id: TaskId }>) => {
 			const id = action.payload.id
-			const currentTask = state.tasks.filter(item => item.id == id)
-			const lastTask = currentTask.length - 1
+			const currentTask = state.tasks.filter(item => item.id == id)[0]
 
-			currentTask[lastTask].isNotify = !currentTask[lastTask].isNotify // FIXME: Убрать [0], преобразовав массив в отдельный элемент
+			currentTask.isNotify = !currentTask.isNotify
 		},
 	},
 })
