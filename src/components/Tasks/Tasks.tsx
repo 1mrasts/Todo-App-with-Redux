@@ -89,9 +89,11 @@ export function Tasks({ sortType }: { sortType: string }) {
 				<ul>{allTaskElements(sortType)}</ul>
 			</div>
 			<div className={styles['notify__block']}>
-				{allTaskNotify.map(item => (
-					<TaskNotify key={item.id} id={item.id} />
-				))}
+				{allTaskNotify
+					.filter(item => item.isDone != true)
+					.map(item => (
+						<TaskNotify key={item.id} id={item.id} />
+					))}
 			</div>
 		</div>
 	)
